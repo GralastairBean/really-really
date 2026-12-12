@@ -1,5 +1,31 @@
 # Astro Starter Kit: Minimal
 
+## GitHub Pages deployment
+
+The site is configured for `https://GralastairBean.github.io/really-really/`.
+To publish it:
+
+1. Create an empty GitHub repository named `really-really` under `GralastairBean`.
+   Do not initialize it with a README, license, or `.gitignore`.
+2. In that repository, open **Settings > Pages** and set **Source** to
+   **GitHub Actions**.
+3. From this project's terminal, commit your changes and push the `main` branch:
+
+   ```sh
+   git add .
+   git commit -m "Configure GitHub Pages deployment"
+   git branch -M main
+   git remote add origin https://github.com/GralastairBean/really-really.git
+   git push -u origin main
+   ```
+
+4. Check the **Actions** tab for the deployment result. Each subsequent push to
+   `main` deploys automatically; the workflow can also be run manually.
+
+The current checkout is the Astro starter, not the blog: it has no content
+collection, post layout, or post route yet. Links and public asset URLs added
+later must include `import.meta.env.BASE_URL` for the `/really-really` base.
+
 ```sh
 npm create astro@latest -- --template minimal
 ```
