@@ -1,69 +1,36 @@
-# Astro Starter Kit: Minimal
+# really-really
 
-## GitHub Pages deployment
+A static, terminal-inspired notes blog built with Astro.
 
-The site is configured for `https://GralastairBean.github.io/really-really/`.
-To publish it:
+## Writing a note
 
-1. Create an empty GitHub repository named `really-really` under `GralastairBean`.
-   Do not initialize it with a README, license, or `.gitignore`.
-2. In that repository, open **Settings > Pages** and set **Source** to
-   **GitHub Actions**.
-3. From this project's terminal, commit your changes and push the `main` branch:
+Add a Markdown file directly to `src/content/posts/` with a title and date:
 
-   ```sh
-   git add .
-   git commit -m "Configure GitHub Pages deployment"
-   git branch -M main
-   git remote add origin https://github.com/GralastairBean/really-really.git
-   git push -u origin main
-   ```
+```markdown
+---
+title: My note
+date: 2026-12-12
+---
 
-4. Check the **Actions** tab for the deployment result. Each subsequent push to
-   `main` deploys automatically; the workflow can also be run manually.
-
-The current checkout is the Astro starter, not the blog: it has no content
-collection, post layout, or post route yet. Links and public asset URLs added
-later must include `import.meta.env.BASE_URL` for the `/really-really` base.
-
-```sh
-npm create astro@latest -- --template minimal
+Write your note here.
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The filename becomes the post URL, and notes appear newest first. The included
+`welcome.md` is an example and can be edited or deleted. Standard Markdown works;
+Obsidian-specific features such as wiki links and embeds are not converted.
 
-## 🚀 Project Structure
+## Local commands
 
-Inside of your Astro project, you'll see the following folders and files:
+- `npm install` installs dependencies.
+- `npm run dev` starts the local development server.
+- `npm run build` builds the static site in `dist/`.
+- `npm run preview` previews the production build.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+On PowerShell, use `npm.cmd` instead of `npm` if script execution is disabled.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Publishing
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Push commits to the `main` branch to deploy with GitHub Actions. The site is
+configured for `https://GralastairBean.github.io/really-really/`; internal
+links and public assets must include the `/really-really` base path. Check the
+repository's **Actions** tab for deployment status.
