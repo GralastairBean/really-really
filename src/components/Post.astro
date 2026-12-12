@@ -1,0 +1,72 @@
+---
+import { render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, postUrl } from '../lib/posts';
+
+interface Props {
+	post: CollectionEntry<'posts'>;
+	posts: CollectionEntry<'posts'>[];
+	older?: CollectionEntry<'posts'>;
+	newer?: CollectionEntry<'posts'>;
+}
+
+const { post, posts, older, newer } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.date.toISOString().slice(0, 10);
+const randomFallback = posts.find((entry) => entry.id !== post.id) ?? post;
+const randomPostUrls = posts.map(postUrl);
+---
+
+<article>
+	<header>
+		<h1>{post.data.title}</h1>
+		<time datetime={date}>{formatDate(post.data.date)}</time>
+	</header>
+	<div class="content">
+		<Content />
+	</div>
+</article>
+
+{(older || newer || posts.length > 1) && (
+	<nav class="post-navigation" aria-label="Post navigation">
+		{older && <a class="previous" href={postUrl(older)}>&lt; [previous]</a>}
+		{posts.length > 1 && (
+			<a class="random" href={postUrl(randomFallback)} data-post-urls={JSON.stringify(randomPostUrls)}>
+				[random]
+			</a>
+		)}
+		{newer && <a class="next" href={postUrl(newer)}>[next] &gt;</a>}
+	</nav>
+)}
+
+<script>
+	const randomLinks = document.querySelectorAll<HTMLAnchorElement>('.post-navigation .random');
+
+	for (const link of randomLinks) {
+		const urls = JSON.parse(link.dataset.postUrls ?? '[]') as string[];
+		link.addEventListener('click', (event) => {
+			const currentPath = window.location.pathname;
+			const candidates = urls.filter(
+				(url) => new URL(url, window.location.href).pathname !== currentPath,
+			);
+			if (candidates.length === 0) return;
+
+			event.preventDefault();
+			const destination = candidates[Math.floor(Math.random() * candidates.length)];
+			if (destination) window.location.assign(destination);
+		});
+	}
+</script>
+
+<style>
+	article header { padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+	time { color: var(--accent); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; }
+	.content { margin-top: 2rem; }
+	.content :global(p) { margin: 0 0 1.25rem; }
+	.content :global(img) { display: block; max-width: min(100%, 24rem); }
+	.post-navigation { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1rem; margin-top: 2.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+	.post-navigation .previous { grid-column: 1; justify-self: start; }
+	.post-navigation .random { grid-column: 2; justify-self: center; }
+	.post-navigation .next { grid-column: 3; justify-self: end; }
+	.post-navigation a { font-size: 0.8rem; font-weight: 500; letter-spacing: 0.04em; text-decoration: none; }
+</style>

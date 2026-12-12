@@ -1,41 +1,27 @@
 ---
-import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import Post from '../../components/Post.astro';
+import { getPosts } from '../../lib/posts';
 
 export async function getStaticPaths() {
-	const posts = await getCollection('posts');
-	return posts.map((post) => ({
+	const posts = await getPosts();
+	return posts.map((post, index) => ({
 		params: { id: post.id },
-		props: { post },
+		props: { post, posts, older: posts[index + 1], newer: posts[index - 1] },
 	}));
 }
 
 interface Props {
 	post: CollectionEntry<'posts'>;
+	posts: CollectionEntry<'posts'>[];
+	older?: CollectionEntry<'posts'>;
+	newer?: CollectionEntry<'posts'>;
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
-const date = post.data.date.toISOString().slice(0, 10);
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { post, posts, older, newer } = Astro.props;
 ---
 
-<Layout title={`${post.data.title} | really-really`}>
-	<a href={`${base}/`}>← all notes</a>
-	<article>
-		<header>
-			<h1>{post.data.title}</h1>
-			<time datetime={date}>{date}</time>
-		</header>
-		<div class="content">
-			<Content />
-		</div>
-	</article>
+<Layout title={`${post.data.title} | really really`}>
+	<Post post={post} posts={posts} older={older} newer={newer} />
 </Layout>
-
-<style>
-	article header { margin: 2.5rem 0; }
-	article h1 { margin-bottom: 0.5rem; }
-	.content { line-height: 1.8; }
-</style>

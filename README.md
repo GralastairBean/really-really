@@ -1,6 +1,6 @@
-# really-really
-
-A static, terminal-inspired notes blog built with Astro.
+## Run Locally (for Testing)
+npm.cmd run astro -- dev --background
+ctl + click link
 
 ## Writing a note
 
@@ -15,9 +15,10 @@ date: 2026-12-12
 Write your note here.
 ```
 
-The filename becomes the post URL, and notes appear newest first. The included
-`welcome.md` is an example and can be edited or deleted. Standard Markdown works;
-Obsidian-specific features such as wiki links and embeds are not converted.
+The filename becomes the post URL. The newest note appears on the home page;
+the full archive is available under "list all". The included `welcome.md` is an
+example and can be edited or deleted. Standard Markdown works; Obsidian-specific
+features such as wiki links and embeds are not converted.
 
 ## Local commands
 
