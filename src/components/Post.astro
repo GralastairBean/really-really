@@ -59,12 +59,12 @@ const randomPostUrls = posts.map(postUrl);
 </script>
 
 <style>
-	article header { padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+	article header { padding-bottom: 1.5rem; }
 	time { color: var(--text); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; }
 	.content { margin-top: 2rem; }
 	.content :global(p) { margin: 0 0 1.25rem; }
 	.content :global(img) { display: block; max-width: min(100%, 24rem); }
-	.post-navigation { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1rem; margin-top: 2.75rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+	.post-navigation { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1rem; margin-top: 2rem; }
 	.post-navigation .previous { grid-column: 1; justify-self: start; }
 	.post-navigation .random { grid-column: 2; justify-self: center; }
 	.post-navigation .next { grid-column: 3; justify-self: end; }
