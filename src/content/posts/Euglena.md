@@ -9,6 +9,8 @@ date: 2026-07-13
 title: Euglena
 ---
 
+![Euglena](/really-really/images/euglena.gif)
+
 My daughter carried you home.
 The vial looked empty. 
 But you were in there,
