@@ -54,12 +54,13 @@ const cards = posts.map((post) => {
 <style>
 	.posts { column-count: 3; column-gap: 1.75rem; list-style: none; margin: 2.5rem 0 0; padding: 0; }
 	.posts li { break-inside: avoid; margin-bottom: 1.75rem; }
-	.posts a { display: flex; flex-direction: column; padding: 1rem 1.25rem; border: 2px solid var(--card-border); border-radius: 0; background: var(--bg); color: var(--text); text-decoration: none; transform: rotate(-1.5deg); transition: border-color 180ms ease; }
+	.posts a { display: flex; flex-direction: column; padding: 1rem 1.25rem; border: 2px solid var(--accent); border-radius: 3pt; background: var(--bg); color: var(--text); text-decoration: none; transform: rotate(-1.5deg); transition: border-color 180ms ease; }
 	.posts li:nth-child(4n + 2) a { transform: rotate(1deg); }
 	.posts li:nth-child(4n + 3) a { transform: rotate(-0.75deg); }
 	.posts li:nth-child(4n + 4) a { transform: rotate(1.5deg); }
-	.posts a:hover, .posts a:focus-visible { border-color: var(--accent); color: var(--text); }
-	.posts img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 0; margin-bottom: 0.8rem; }
+	.posts a:hover, .posts a:focus-visible { border-color: #000000; color: var(--text); }
+	:global([data-theme="dark"]) .posts a:hover, :global([data-theme="dark"]) .posts a:focus-visible { border-color: #FFFFFF; }
+	.posts img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3pt; margin-bottom: 0.8rem; }
 	.posts .title { font-size: 1.15rem; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; text-transform: lowercase; }
 	.posts time { color: var(--accent); font-size: 0.95rem; font-weight: 700; }
 	@media (max-width: 800px) {
