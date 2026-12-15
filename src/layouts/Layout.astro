@@ -29,9 +29,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 			document.addEventListener('DOMContentLoaded', () => {
 				const button = document.getElementById('theme-toggle');
 				const updateButton = () => {
-					const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-					button.textContent = nextTheme;
-					button.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
+					button.setAttribute('aria-checked', String(document.documentElement.dataset.theme === 'dark'));
 				};
 				updateButton();
 				button.hidden = false;
@@ -58,7 +56,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		<title>{title}</title>
 	</head>
 	<body>
-		<button id="theme-toggle" class="theme-toggle" type="button" hidden>dark</button>
+		<button id="theme-toggle" class="theme-toggle" type="button" role="switch" aria-label="Dark mode" aria-checked="false" hidden>
+			<svg class="theme-toggle-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z" />
+			</svg>
+			<span class="theme-toggle-track" aria-hidden="true"></span>
+		</button>
 		<div class="container">
 			<header class="site-header">
 				<a href={`${base}/`}>really  really<span>,</span></a>
@@ -93,7 +96,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		color-scheme: dark;
 		--bg: #141312;
 		--text: #EAE6DF;
-		--accent: #E0632B;
+		--accent: #AB3803;
 		--btn-bg: #EAE6DF;
 		--btn-text: #141312;
 		--card-border: #3A3632;
@@ -112,6 +115,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		position: absolute;
 		top: 1.25rem;
 		right: 1.5rem;
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
 		padding: 0.25rem;
 		border: 0;
 		border-radius: 0;
@@ -120,8 +126,34 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		font: inherit;
 		cursor: pointer;
 	}
+	.theme-toggle[hidden] { display: none; }
 	.theme-toggle:hover { color: var(--text); }
 	.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+	.theme-toggle-icon { width: 1.15rem; height: 1.15rem; }
+	.theme-toggle-track {
+		position: relative;
+		width: 2.5rem;
+		height: 1.4rem;
+		border-radius: 999px;
+		background: #8A8580;
+		transition: background-color 180ms ease;
+	}
+	.theme-toggle-track::after {
+		content: '';
+		position: absolute;
+		top: 0.125rem;
+		left: 0.125rem;
+		width: 1.15rem;
+		height: 1.15rem;
+		border-radius: 50%;
+		background: #FFFFFF;
+		transition: transform 180ms ease;
+	}
+	.theme-toggle[aria-checked="true"] .theme-toggle-track { background: var(--accent); }
+	.theme-toggle[aria-checked="true"] .theme-toggle-track::after { transform: translateX(1.1rem); }
+	@media (prefers-reduced-motion: reduce) {
+		.theme-toggle-track, .theme-toggle-track::after { transition: none; }
+	}
 	.container { width: min(100% - 2.5rem, 39.25rem); margin: 0 auto; }
 	.site-header {
 		margin-top: 2rem;
