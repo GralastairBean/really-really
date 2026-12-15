@@ -1,18 +1,48 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { formatDate, getPosts, postUrl } from '../../lib/posts';
+import { unified } from 'unified';
+import remarkParse from 'remark-parse';
+import { visit } from 'unist-util-visit';
 
 const posts = await getPosts();
+const parser = unified().use(remarkParse);
+
+const cards = posts.map((post) => {
+	const tree = parser.parse(post.body ?? '');
+	const definitions = new Map<string, string>();
+	visit(tree, 'definition', (node) => {
+		definitions.set(node.identifier, node.url);
+	});
+
+	let image: string | undefined;
+	visit(tree, ['image', 'imageReference'], (node) => {
+		if (!image) {
+			image = node.type === 'image' ? node.url : definitions.get(node.identifier);
+		}
+	});
+
+	let thumbnail: string | undefined;
+	if (image) {
+		const resolved = new URL(image, new URL(postUrl(post), Astro.url));
+		thumbnail = resolved.origin === Astro.url.origin
+			? `${resolved.pathname}${resolved.search}${resolved.hash}`
+			: resolved.href;
+	}
+
+	return { post, thumbnail };
+});
 ---
 
 <Layout title="All notes | really really" showArchiveLink={false}>
 	<h1>all notes</h1>
 	{posts.length === 0 ? <p>No notes yet.</p> : (
 		<ul class="posts">
-			{posts.map((post) => (
+			{cards.map(({ post, thumbnail }) => (
 				<li>
 					<a href={postUrl(post)}>
-						<span>{post.data.title}</span>
+						{thumbnail && <img src={thumbnail} alt="" loading="lazy" />}
+						<span class="title">{post.data.title}</span>
 						<time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
 					</a>
 				</li>
@@ -22,11 +52,23 @@ const posts = await getPosts();
 </Layout>
 
 <style>
-	.posts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 2rem 0 0; padding: 0; }
-	.posts a { display: flex; flex-direction: column; gap: 0.75rem; height: 100%; min-height: 6rem; padding: 0.75rem; border: 1px solid var(--border); border-radius: 5pt; color: #1C1C1C; font-size: 1rem; font-weight: 700; text-decoration: none; }
-	.posts a:hover { border-color: var(--accent-hover); color: var(--accent-hover); }
-	.posts time { margin-top: auto; color: var(--accent); font-size: 0.85rem; font-weight: 700; }
-	@media (max-width: 600px) {
-		.posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.posts { column-count: 3; column-gap: 1.75rem; list-style: none; margin: 2.5rem 0 0; padding: 0; }
+	.posts li { break-inside: avoid; margin-bottom: 1.75rem; }
+	.posts a { display: flex; flex-direction: column; padding: 1rem 1.25rem; border: 2px solid var(--accent); border-radius: 3pt; background: var(--card-bg); color: #000000; text-decoration: none; transform: rotate(-1.5deg); transition: border-color 180ms ease; }
+	.posts li:nth-child(4n + 2) a { transform: rotate(1deg); }
+	.posts li:nth-child(4n + 3) a { transform: rotate(-0.75deg); }
+	.posts li:nth-child(4n + 4) a { transform: rotate(1.5deg); }
+	.posts a:hover, .posts a:focus-visible { border-color: #000000; color: #000000; }
+	.posts img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3pt; margin-bottom: 0.8rem; }
+	.posts .title { font-size: 1.15rem; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; text-transform: lowercase; }
+	.posts time { color: var(--accent); font-size: 0.95rem; font-weight: 700; }
+	@media (max-width: 800px) {
+		.posts { column-count: 2; }
+	}
+	@media (max-width: 480px) {
+		.posts { column-count: 1; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.posts a { transition: none; }
 	}
 </style>

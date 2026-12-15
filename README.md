@@ -20,6 +20,8 @@ the full archive is available under "list all". The included `welcome.md` is an
 example and can be edited or deleted. Standard Markdown works; Obsidian-specific
 features such as wiki links and embeds are not converted. Single line breaks in
 post paragraphs are preserved for poems; blank lines separate paragraphs.
+Archive cards show the first Markdown image when present.
+For a future dark theme, override `--card-bg` with `#1C1A18`.
 
 ## Local commands
 
