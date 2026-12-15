@@ -41,8 +41,10 @@ const cards = posts.map((post) => {
 				<li>
 					<a href={postUrl(post)}>
 						{thumbnail && <img src={thumbnail} alt="" loading="lazy" />}
-						<span class:list={['title', { 'preserve-case': post.id === 'qc-93' }]}>{post.data.title}</span>
-						<time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+						<span class="details">
+							<span class:list={['title', { 'preserve-case': post.id === 'qc-93' }]}>{post.data.title}</span>
+							<time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
+						</span>
 					</a>
 				</li>
 			))}
@@ -51,22 +53,22 @@ const cards = posts.map((post) => {
 </Layout>
 
 <style>
-	.posts { column-count: 3; column-gap: 1.75rem; list-style: none; margin: 2.5rem 0 0; padding: 0; }
-	.posts li { break-inside: avoid; margin-bottom: 1.75rem; }
-	.posts a { display: flex; flex-direction: column; padding: 1rem 1.25rem; border: 2px solid var(--accent); border-radius: 3pt; background: var(--bg); color: var(--text); text-decoration: none; transform: rotate(-1.5deg); transition: border-color 180ms ease; }
+	.posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; list-style: none; margin: 2.5rem 0 0; padding: 0; }
+	.posts a { display: flex; align-items: center; gap: 0.75rem; height: 100%; padding: 0.75rem; border: 2px solid var(--accent); border-radius: 3pt; background: var(--bg); color: var(--text); text-decoration: none; transform: rotate(-1.5deg); transition: border-color 180ms ease; }
 	.posts li:nth-child(4n + 2) a { transform: rotate(1deg); }
 	.posts li:nth-child(4n + 3) a { transform: rotate(-0.75deg); }
 	.posts li:nth-child(4n + 4) a { transform: rotate(1.5deg); }
 	.posts a { border-color: #727171; }
 	.posts a:hover, .posts a:focus-visible { border-color: var(--accent); color: var(--text); }
-	.posts img { width: 100%; height: auto; border-radius: 3pt; margin-bottom: 0.8rem; }
-	.posts .title { font-size: 1.15rem; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; text-transform: lowercase; }
+	.posts img { flex: 0 0 3rem; width: 3rem; height: 3rem; object-fit: cover; border-radius: 3pt; }
+	.posts .details { min-width: 0; }
+	.posts .title { display: block; font-size: 1.15rem; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; text-transform: lowercase; }
 	.posts .title.preserve-case { text-transform: none; }
-	.posts time { color: var(--accent); font-size: 0.95rem; font-weight: 700; }
+	.posts time { display: block; color: var(--accent); font-size: 0.95rem; font-weight: 700; }
 	@media (max-width: 480px) {
-		.posts { column-gap: 0.75rem; }
-		.posts li { margin-bottom: 0.75rem; }
-		.posts a { padding: 0.6rem 0.55rem; }
+		.posts { gap: 0.75rem; }
+		.posts a { gap: 0.4rem; padding: 0.6rem 0.4rem; }
+		.posts img { flex-basis: 2rem; width: 2rem; height: 2rem; }
 		.posts .title { font-size: 0.9rem; }
 		.posts time { font-size: 0.7rem; }
 	}
