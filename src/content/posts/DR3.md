@@ -20,14 +20,16 @@ Nothing has ever seen you.
 A nameless star. Too dim. Too far. 
 You do not blink. 
 
-I’m 11. I watch savagery on the TV. 
+I’m 11. 
+I watch savagery on the TV. 
 Jet fuel and ideology usher in an era of revenge. 
 The course of my life adjusts. 
 I won't drop bombs, I'll drive a bus.
 None of this bothers you.
 You do not blink. 
 
-I’m 23. I’m in love far from home, 
+I’m 23. 
+I’m in love far from home, 
 not quite where I'm supposed to be.
 You've been found.
 *Gaia* has named you,
@@ -37,7 +39,8 @@ Too dim. Too far.
 A line in a database. 
 Still, you do not blink. 
 
-I’m 32. I was married today. 
+I’m 32. 
+I was married today. 
 We danced in the dark and the rain. 
 The astronomers call you a blue straggler.
 You're off the line, high and too the left.
@@ -46,7 +49,8 @@ not quite where you're supposed to be.
 But you don't care.
 And you don't blink.
 
-I’m 36. The house overflows with joy and laughter. 
+I’m 36. 
+The house overflows with joy and laughter. 
 And questions. So many questions.
 *What do giraffes eat?*
 Leaves. 
@@ -57,7 +61,8 @@ Protons.
 She knows your secret now. 
 But still, you don’t blink. 
 
-I'm 42. Well versed in transience.
+I'm 42. 
+Well versed in transience.
 I miss the questions.
 They say you have a companion. 
 A failed star, a brown-dwarf,
@@ -67,21 +72,24 @@ I know you're unperturbed by loneliness
 But I'm glad you're not alone.
 Still, you do not blink.
 
-I’m fifty-three. My hair is almost gone. 
+I’m 53. 
+My hair is almost gone. 
 My daughter can drive. 
-You slightly swell, 3 kelvin warmer. 
+You slightly swell, 3 Kelvin warmer. 
 No one notices. 
 No one is capable of noticing. 
 Our most sophisticated tools see a flat line. 
 You do not blink.
 
-I'm seventy-nine. I'm almost always confused.
+I'm 79. 
+I'm almost always confused.
 I only look back now.
 Nothing more has been learned about you.
 But you don't care.
 And you don't blink.
 
-I died today. They burnt my body and neatly wrapped the ash. 
+I died today. 
+They burnt my body and neatly wrapped the ash. 
 My wife, my daughter, looking down. 
 And you, and BD.
 One whole life, eighty-three years.
