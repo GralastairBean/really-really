@@ -18,7 +18,8 @@ Write your note here.
 The filename becomes the post URL. The newest note appears on the home page;
 the full archive is available under "list all". The included `welcome.md` is an
 example and can be edited or deleted. Standard Markdown works; Obsidian-specific
-features such as wiki links and embeds are not converted.
+features such as wiki links and embeds are not converted. Single line breaks in
+post paragraphs are preserved for poems; blank lines separate paragraphs.
 
 ## Local commands
 

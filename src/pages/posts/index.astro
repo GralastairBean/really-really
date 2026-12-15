@@ -3,12 +3,6 @@ import Layout from '../../layouts/Layout.astro';
 import { formatDate, getPosts, postUrl } from '../../lib/posts';
 
 const posts = await getPosts();
-const cardColors = ['#1a2e50', '#21365a', '#1d3454', '#263854', '#20304f', '#263d60'];
-
-function cardColor(id: string) {
-	const hash = [...id].reduce((value, character) => (value * 31 + character.charCodeAt(0)) >>> 0, 0);
-	return cardColors[hash % cardColors.length];
-}
 ---
 
 <Layout title="All notes | really really" showArchiveLink={false}>
@@ -17,7 +11,7 @@ function cardColor(id: string) {
 		<ul class="posts">
 			{posts.map((post) => (
 				<li>
-					<a href={postUrl(post)} style={{ backgroundColor: cardColor(post.id) }}>
+					<a href={postUrl(post)}>
 						<span>{post.data.title}</span>
 						<time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
 					</a>
@@ -29,9 +23,9 @@ function cardColor(id: string) {
 
 <style>
 	.posts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; list-style: none; margin: 2rem 0 0; padding: 0; }
-	.posts a { display: flex; flex-direction: column; gap: 0.75rem; height: 100%; min-height: 6rem; padding: 0.75rem; border: 1px solid var(--border); border-radius: 5pt; color: var(--text); font-size: 1rem; font-weight: 500; text-decoration: none; }
-	.posts a:hover { border-color: var(--accent-hover); }
-	.posts time { margin-top: auto; color: #b6c8e2; font-size: 0.78rem; letter-spacing: 0.04em; }
+	.posts a { display: flex; flex-direction: column; gap: 0.75rem; height: 100%; min-height: 6rem; padding: 0.75rem; border: 1px solid var(--border); border-radius: 5pt; color: #1C1C1C; font-size: 1rem; font-weight: 700; text-decoration: none; }
+	.posts a:hover { border-color: var(--accent-hover); color: var(--accent-hover); }
+	.posts time { margin-top: auto; color: var(--accent); font-size: 0.85rem; font-weight: 700; }
 	@media (max-width: 600px) {
 		.posts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	}
