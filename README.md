@@ -21,7 +21,8 @@ example and can be edited or deleted. Standard Markdown works; Obsidian-specific
 features such as wiki links and embeds are not converted. Single line breaks in
 post paragraphs are preserved for poems; blank lines separate paragraphs.
 Archive cards show the first Markdown image when present.
-For a future dark theme, override `--card-bg` with `#1C1A18`.
+The theme toggle follows your device preference until you choose a theme, which
+is then saved in your browser.
 
 ## Local commands
 
