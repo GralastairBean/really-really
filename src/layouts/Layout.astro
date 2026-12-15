@@ -170,6 +170,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 		text-transform: lowercase;
 		white-space: pre-wrap;
 	}
+	@media (max-width: 480px) {
+		.site-header a { font-size: min(70px, 12vw); white-space: pre; }
+	}
 	.site-header a span { color: var(--text); }
 	.site-header a:hover { color: var(--text); }
 	main { margin-top: clamp(1.5rem, 5vw, 2.5rem); }
