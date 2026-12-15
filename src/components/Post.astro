@@ -60,15 +60,16 @@ const randomPostUrls = posts.map(postUrl);
 
 <style>
 	article header { padding-bottom: 1.5rem; }
-	time { display: block; color: var(--accent); font-size: 0.95rem; font-weight: 700; line-height: 1.2; }
-	.content { margin-top: 2rem; }
+	time { display: block; color: var(--accent); font-size: 1.15rem; font-weight: 700; line-height: 1.2; }
+	.content { max-width: 383.5px; margin-top: 2rem; }
 	.content:not(:has(> :global(p:first-child) > :global(img:first-child))) { margin-top: 0.25rem; }
-	.content :global(p) { margin: 0 0 1.25rem; }
+	.content :global(p) { margin: 0; }
+	.content :global(p + p) { margin-top: 24px; }
 	.content :global(img) { display: block; width: 100%; }
 	.post-navigation { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 1rem; margin-top: 4rem; }
 	.post-navigation .previous { grid-column: 1; justify-self: start; }
 	.post-navigation .random { grid-column: 2; justify-self: center; }
 	.post-navigation .next { grid-column: 3; justify-self: end; }
-	.post-navigation a { color: var(--accent); font-size: 1.15rem; font-weight: 400; text-decoration: none; }
+	.post-navigation a { color: var(--accent); font-size: 1.15rem; font-weight: 700; line-height: 1.2; text-decoration: none; }
 	.post-navigation a:hover { color: var(--accent-hover); }
 </style>
