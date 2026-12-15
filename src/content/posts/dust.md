@@ -5,7 +5,7 @@ tags:
   - type/creative/really-really
 status: completed
 No.: 1
-title: dust into things
+title: dust
 date: 2025-08-26
 ---
 
@@ -18,5 +18,6 @@ Try to hold these numbers in your mind and then spread that tiny patch out, over
 The universe has been churning dust into things and back into dust for something like 13.8 billion years and this is what that looks like. This is the form it takes. Stare at it. Take it in. Let it wash over you. You are part of that process. 
 
 When you turn your eyes skyward you are literally the universe observing itself. Yes there is much we don't know. Yes there is much about which we are mistaken or confused. But thanks to instruments like Hubble we are far from blind and these lessons are gifts that can change your life because its only when you stare at that data, those images, and try to hold the universe in your mind, even if just for a moment that you can place your existence within its proper context.
+
 
 
