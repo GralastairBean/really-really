@@ -35,7 +35,6 @@ const cards = posts.map((post) => {
 ---
 
 <Layout title="All notes | really really" showArchiveLink={false}>
-	<h1>all notes</h1>
 	{posts.length === 0 ? <p>No notes yet.</p> : (
 		<ul class="posts">
 			{cards.map(({ post, thumbnail }) => (
@@ -58,8 +57,8 @@ const cards = posts.map((post) => {
 	.posts li:nth-child(4n + 2) a { transform: rotate(1deg); }
 	.posts li:nth-child(4n + 3) a { transform: rotate(-0.75deg); }
 	.posts li:nth-child(4n + 4) a { transform: rotate(1.5deg); }
-	.posts a:hover, .posts a:focus-visible { border-color: #000000; color: var(--text); }
-	:global([data-theme="dark"]) .posts a:hover, :global([data-theme="dark"]) .posts a:focus-visible { border-color: #FFFFFF; }
+	.posts a { border-color: #727171; }
+	.posts a:hover, .posts a:focus-visible { border-color: var(--accent); color: var(--text); }
 	.posts img { width: 100%; height: auto; border-radius: 3pt; margin-bottom: 0.8rem; }
 	.posts .title { font-size: 1.15rem; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; text-transform: lowercase; }
 	.posts .title.preserve-case { text-transform: none; }
