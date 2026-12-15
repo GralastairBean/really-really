@@ -42,7 +42,7 @@ const cards = posts.map((post) => {
 				<li>
 					<a href={postUrl(post)}>
 						{thumbnail && <img src={thumbnail} alt="" loading="lazy" />}
-						<span class="title">{post.data.title}</span>
+						<span class:list={['title', { 'preserve-case': post.id === 'qc-93' }]}>{post.data.title}</span>
 						<time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date)}</time>
 					</a>
 				</li>
@@ -62,6 +62,7 @@ const cards = posts.map((post) => {
 	:global([data-theme="dark"]) .posts a:hover, :global([data-theme="dark"]) .posts a:focus-visible { border-color: #FFFFFF; }
 	.posts img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 3pt; margin-bottom: 0.8rem; }
 	.posts .title { font-size: 1.15rem; font-weight: 700; line-height: 1.15; overflow-wrap: anywhere; text-transform: lowercase; }
+	.posts .title.preserve-case { text-transform: none; }
 	.posts time { color: var(--accent); font-size: 0.95rem; font-weight: 700; }
 	@media (max-width: 800px) {
 		.posts { column-count: 2; }
