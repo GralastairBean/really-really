@@ -1,5 +1,6 @@
 ## Run Locally (for Testing)
-npm.cmd run astro -- dev --background
+npm.cmd run astro -- dev stop
+npm.cmd run dev
 ctl + click link
 
 ## Writing a note
