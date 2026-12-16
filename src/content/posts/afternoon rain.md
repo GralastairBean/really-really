@@ -8,6 +8,8 @@ date: 2026-12-16
 title: afternoon rain
 ---
 
+![mirrored_tree](/really-really/images/mirrored_tree.JPG)
+
 Sometimes I can see,
 right through to the end. 
 From root tip, to root tip,
