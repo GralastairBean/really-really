@@ -8,7 +8,7 @@ aliases:
   - blink
 No.: 5
 title: DR3
-date: 2026-05-05
+date: 2026-05-09
 ---
 
 ![dr3](/really-really/images/dr3.jpg)

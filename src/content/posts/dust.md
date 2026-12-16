@@ -6,7 +6,7 @@ tags:
 status: completed
 No.: 1
 title: dust
-date: 2025-08-26
+date: 2026-05-05
 ---
 
 ![dust](/really-really/images/hubble_deep.jpg)

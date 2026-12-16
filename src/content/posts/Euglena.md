@@ -5,8 +5,8 @@ tags:
   - type/creative/really-really
 status: completed
 No.: 12
-date: 2026-07-13
-title: Euglena
+date: 2026-07-14
+title: euglena
 ---
 
 ![Euglena](/really-really/images/euglena.gif)

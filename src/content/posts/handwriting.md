@@ -6,7 +6,7 @@ tags:
 status: completed
 No.: 14
 title: handwriting
-date: 2026-07-18
+date: 2026-09-20
 ---
 
 When it comes to be my turn,

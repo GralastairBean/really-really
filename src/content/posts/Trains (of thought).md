@@ -5,8 +5,8 @@ tags:
   - type/concept
 status: completed
 No.: 9
-title: trains (of thought)
-date: 2022-04-12
+title: trains
+date: 2026-06-08
 ---
 
 ![train](/really-really/images/train.jpg)

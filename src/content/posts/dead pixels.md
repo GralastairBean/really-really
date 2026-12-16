@@ -6,7 +6,7 @@ tags:
 status: completed
 No.: 4
 title: dead pixels
-date: 2026-05-06
+date: 2026-05-08
 ---
 
 ![deadPixels](/really-really/images/deadPixels.JPG)

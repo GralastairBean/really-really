@@ -6,7 +6,7 @@ tags:
 status: completed
 No.: 6
 title: unscabbed Job
-date: 2026-05-05
+date: 2026-05-16
 ---
 
 The Book of Job comes close,

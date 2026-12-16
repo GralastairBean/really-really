@@ -6,7 +6,7 @@ tags:
 status: completed
 No.: 10
 title: cherry ant
-date: 2026-05-05
+date: 2026-06-09
 ---
 
 Cherry ant is busy. 

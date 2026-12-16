@@ -5,7 +5,7 @@ tags:
   - topic/life
 status: in-progress
 title: that tree and me
-date: 2026-09-02
+date: 2026-11-29
 ---
 
 ![tree](/really-really/images/tree.jpg)
